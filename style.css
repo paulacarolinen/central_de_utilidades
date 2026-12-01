@@ -1,0 +1,70 @@
+:root {
+  --fundo: #f4f7fb;
+  --texto: #14213d;
+  --azul: #0b5ed7;
+  --azul-escuro: #0a4aa8;
+  --borda: #d9e2ef;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.topo {
+  background: #fff;
+  border-bottom: 1px solid var(--borda);
+  padding: 1rem 1.5rem;
+}
+.marca { font-weight: 700; font-size: 1.1rem; }
+
+main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+.apresentacao { padding: 2rem 0 1.5rem; }
+.apresentacao h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 .5rem; }
+.apresentacao p { font-size: 1.15rem; max-width: 36ch; margin: 0 0 1.25rem; }
+
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.cartao {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-left: 5px solid var(--azul);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+.cartao h2 { font-size: 1.1rem; margin: 0 0 .4rem; }
+.cartao p { margin: 0 0 1rem; font-size: .95rem; }
+.parcelas { border-left-color: #1f9d55; }
+.investimento { border-left-color: #7c4dff; }
+.despesas { border-left-color: #f59f00; }
+
+.botao {
+  background: var(--azul);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: .6rem 1rem;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.botao:hover { background: var(--azul-escuro); }
+.botao:focus-visible { outline: 3px solid #9ec5fe; outline-offset: 2px; }
+.botao-principal { padding: .8rem 1.4rem; font-size: 1rem; }
+
+.rodape {
+  text-align: center;
+  padding: 1.25rem;
+  font-size: .9rem;
+  background: #e6eefb;
+}
