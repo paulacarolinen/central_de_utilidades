@@ -1,21 +1,13 @@
-// ============================================================
-// Central de Utilidades - Etapa 1: Fundamentos de JavaScript
-// Entrada/saída com prompt() e alert()
-// ============================================================
-
-// ---------- Funções auxiliares ----------
-
-// Formata um número como moeda brasileira (ex.: R$ 1.200,00)
+// formata um número como moeda brasileira
 function formatarMoeda(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
-
-// Aceita vírgula ou ponto como separador decimal.
-// Retorna NaN se o usuário cancelar ou digitar algo inválido.
+// aceita vírgula ou ponto como separador decimal
+// retorna NaN se o usuário cancelar ou digitar algo inválido
 function lerNumero(mensagem) {
   const resposta = prompt(mensagem);
   if (resposta === null) {
-    return NaN; // usuário clicou em Cancelar
+    return NaN; 
   }
   const texto = resposta.trim().replace(",", ".");
   if (texto === "") {
@@ -28,8 +20,7 @@ function numeroValido(valor) {
   return !isNaN(valor);
 }
 
-// ---------- a) Calculadora de descontos ----------
-
+// calculadora de descontos
 function calcularPrecoFinal(preco, percentual) {
   const economia = preco * (percentual / 100);
   return preco - economia;
@@ -60,8 +51,7 @@ function calculadoraDescontos() {
   );
 }
 
-// ---------- b) Calculadora de parcelas ----------
-
+// calculadora de parcelas
 function calcularParcela(total, quantidade) {
   return total / quantidade;
 }
@@ -89,9 +79,8 @@ function calculadoraParcelas() {
   );
 }
 
-// ---------- c) Simulador de investimentos ----------
-
-// Rendimento sobre o saldo e, ao final do mês, o aporte.
+// simulador de investimentos
+// rendimento sobre o saldo e, ao final do mês, o aporte
 function simularInvestimento(inicial, aporte, taxaMensal, meses) {
   let saldo = inicial;
   const taxa = taxaMensal / 100;
@@ -144,50 +133,94 @@ function simuladorInvestimentos() {
   );
 }
 
-// ---------- d) Divisor de despesas ----------
+// divisor de despesas
+// cria um objeto que representa uma despesa
+function criarDespesa(descricao, valor) {
+  return {
+    descricao: descricao,
+    valor: valor
+  };
+}
+
+// percorre o array somando o valor de cada despesa
+function calcularTotal(despesas) {
+  let total = 0;
+  for (let i = 0; i < despesas.length; i++) {
+    total += despesas[i].valor;
+  }
+  return total;
+}
 
 function dividirValor(total, pessoas) {
   return total / pessoas;
 }
 
-function divisorDespesas() {
-  let total = 0;
-  let valor;
+// percorre o array e monta o texto com o detalhamento
+function montarDetalhamento(despesas) {
+  let texto = "";
+  for (const despesa of despesas) {
+    texto += "• " + despesa.descricao + ": " + formatarMoeda(despesa.valor) + "\n";
+  }
+  return texto;
+}
 
-  do {
-    valor = lerNumero("Informe o valor da despesa (R$).\nDigite 0 para encerrar:");
+// solicita despesas ao usuário e devolve o array preenchido
+// descrição vazia (ou Cancelar) encerra a inclusão
+function coletarDespesas() {
+  const despesas = [];
+  let continuar = true;
 
-    if (!numeroValido(valor) || valor < 0) {
-      alert("Valor inválido. Informe um número maior que zero (ou 0 para encerrar).");
-      valor = -1; // força nova repetição
+  while (continuar) {
+    const descricao = prompt(
+      "Despesa nº " + (despesas.length + 1) + "\n" +
+      "Informe a descrição (ex.: Almoço).\n" +
+      "Deixe em branco ou clique em Cancelar para encerrar:"
+    );
+
+    if (descricao === null || descricao.trim() === "") {
+      continuar = false;
     } else {
-      total += valor;
-    }
-  } while (valor !== 0);
+      const valor = lerNumero("Informe o valor de \"" + descricao.trim() + "\" (R$):");
 
-  if (total <= 0) {
+      if (!numeroValido(valor) || valor <= 0) {
+        alert("Valor inválido. A despesa não foi adicionada. Informe um valor maior que zero.");
+      } else {
+        despesas.push(criarDespesa(descricao.trim(), valor));
+      }
+    }
+  }
+
+  return despesas;
+}
+
+function divisorDespesas() {
+  const despesas = coletarDespesas();
+
+  if (despesas.length === 0) {
     alert("Nenhuma despesa foi informada.");
     return;
   }
 
   const pessoas = lerNumero("Informe a quantidade de pessoas na divisão:");
-  if (!numeroValido(pessoas) || !Number.isInteger(pessoas) || pessoas < 1) {
-    alert("Quantidade de pessoas inválida. Informe um número inteiro maior ou igual a 1.");
+  if (!numeroValido(pessoas) || !Number.isInteger(pessoas) || pessoas <= 0) {
+    alert("Quantidade de pessoas inválida. Informe um número inteiro maior que zero.");
     return;
   }
 
+  const total = calcularTotal(despesas);
   const porPessoa = dividirValor(total, pessoas);
 
   alert(
     "DIVISOR DE DESPESAS\n\n" +
     "Total das despesas: " + formatarMoeda(total) + "\n" +
     "Quantidade de pessoas: " + pessoas + "\n" +
-    "Valor por pessoa: " + formatarMoeda(porPessoa)
+    "Valor por pessoa: " + formatarMoeda(porPessoa) + "\n\n" +
+    "Detalhamento (" + despesas.length + " despesa(s)):\n" +
+    montarDetalhamento(despesas)
   );
 }
 
-// ---------- Menu principal (switch) ----------
-
+// menu principal 
 function iniciarCentral() {
   const opcao = prompt(
     "CENTRAL DE UTILIDADES\n\n" +
